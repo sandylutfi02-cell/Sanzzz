@@ -3,27 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SANZZ STORE - Top Up FF Murah</title>
+<title>Order</title>
 <style>
-body{margin:0;font-family:Arial;background:#0f172a;color:white;text-align:center}
-header{padding:40px 20px;background:linear-gradient(135deg,#7c3aed,#db2777)}
-h1{margin:0;font-size:42px}
-.card{background:#1e293b;margin:15px;padding:20px;border-radius:16px}
-button{background:#22c55e;color:white;border:0;padding:14px 28px;border-radius:12px;font-size:18px;font-weight:bold}
-.harga{color:#facc15;font-size:24px;font-weight:bold}
+body{font-family:Arial;background:#111;color:#fff;padding:20px}
+.box{max-width:400px;margin:auto;background:#1e1e1e;padding:20px;border-radius:15px}
+h2{text-align:center}
+label{display:block;margin-top:15px}
+input,select{width:100%;padding:12px;margin-top:5px;border-radius:8px;border:none;box-sizing:border-box}
+button{width:100%;padding:15px;margin-top:20px;background:#25D366;color:#fff;border:none;border-radius:10px;font-size:18px;font-weight:bold}
+#total{font-size:20px;font-weight:bold;text-align:center;margin-top:15px;color:#25D366}
 </style>
 </head>
 <body>
-<header>
-<h1>🔥 SANZZ STORE 🔥</h1>
-<p>Top Up Free Fire Murah, Cepat, Aman</p>
-</header>
-<div class="card"><h2>💎 70 Diamond</h2><p class="harga">Rp10.000</p></div>
-<div class="card"><h2>💎 140 Diamond</h2><p class="harga">Rp20.000</p></div>
-<div class="card"><h2>💎 355 Diamond</h2><p class="harga">Rp50.000</p></div>
-<div class="card"><h2>💎 720 Diamond</h2><p class="harga">Rp100.000</p></div>
-<p>Kirim ID FF kamu ke admin buat order</p>
-<button onclick="alert('Nanti tombol ini kita sambungin ke WhatsApp kamu')">ORDER SEKARANG</button>
-<p>© 2026 SANZZ STORE</p>
-</body><script>document.querySelectorAll('button').forEach(b=>b.onclick=()=>{let c=b.closest('.card');window.open('https://wa.me/628213888322?text='+encodeURIComponent('Halo bang, saya mau order '+(c?c.innerText.replace(/\n/g,' - '):'')))})</script>
+<div class="box">
+<h2>FORM ORDER</h2>
+<label>Nama Kamu</label>
+<input id="nama" placeholder="Isi nama">
+<label>Pilih Produk</label>
+<select id="produk" onchange="hitung()">
+<option value="10000">Produk 1 - Rp10.000</option>
+<option value="20000">Produk 2 - Rp20.000</option>
+<option value="30000">Produk 3 - Rp30.000</option>
+</select>
+<label>Jumlah</label>
+<input id="jumlah" type="number" value="1" min="1" oninput="hitung()">
+<div id="total">Total: Rp10.000</div>
+<button onclick="order()">ORDER SEKARANG</button>
+</div>
+<script>
+function hitung(){
+let harga=document.getElementById('produk').value;
+let jumlah=document.getElementById('jumlah').value;
+let total=harga*jumlah;
+document.getElementById('total').innerText='Total: Rp'+total.toLocaleString('id-ID');
+}
+function order(){
+let nama=document.getElementById('nama').value;
+let produk=document.getElementById('produk').selectedOptions[0].text;
+let jumlah=document.getElementById('jumlah').value;
+let total=document.getElementById('total').innerText;
+let pesan='Halo, saya mau order%0A%0ANama: '+nama+'%0AProduk: '+produk+'%0AJumlah: '+jumlah+'%0A'+total;
+window.open('https://wa.me/628213888322?text='+pesan);
+}
+</script>
+</body>
 </html>
