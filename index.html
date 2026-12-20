@@ -1,91 +1,90 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SANZZZ PANEL</title>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SANZ STOR - Toko Terpercaya</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#0b1020;font-family:Arial;color:#ddd;overflow:hidden}
-.bg{height:100vh;display:flex;align-items:center;justify-content:center;color:#39415e;font-size:28px;font-weight:bold;text-align:center;padding:20px}
-#floatBtn{position:fixed;left:16px;top:45%;width:56px;height:56px;border-radius:50%;background:#ff5a00;color:#fff;border:3px solid #fff;font-weight:bold;z-index:9;box-shadow:0 0 18px #ff5a00;cursor:pointer}
-.panel{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:92%;max-width:700px;max-height:88vh;background:#0a0e1a;border-radius:8px;overflow:hidden;z-index:10;box-shadow:0 0 30px #000}
-.panel.buka{display:flex}
-.side{width:82px;background:#080b14;padding:12px 0;text-align:center;flex-shrink:0}
-.side div{padding:15px 3px;font-size:11px;color:#8a90a5;cursor:pointer}
-.side div.aktif{color:#fff;border-right:2px solid #ff5a00;background:#101625}
-.side b{display:block;font-size:17px}
-.main{flex:1;padding:16px;overflow:auto}
-h2{margin:0 0 14px;font-size:13px;color:#ff5a00}
-label{font-size:12px;color:#9aa0b5;display:block;margin:13px 0 5px}
-label b{color:#ff5a00}
-select{width:100%;background:#171d2e;color:#ccc;border:0;padding:10px;border-radius:4px}
-input[type=range]{width:100%;accent-color:#ff5a00}
-.check{display:flex;gap:9px;align-items:center;padding:7px 0;font-size:13px;cursor:pointer}
-.box{width:16px;height:16px;background:#222a3f;border-radius:3px;text-align:center;line-height:16px;font-size:12px;color:#fff}
-.box.on{background:#ff5a00}
-.btn{width:100%;background:#ff5a00;color:#fff;border:0;padding:11px;border-radius:4px;font-weight:bold;margin-top:14px}
-.close{float:right;background:none;border:0;color:#fff;font-size:18px}
-.page{display:none}.page.aktif{display:block}
-#status{color:#ff5a00;font-size:12px;margin-top:8px}
-</style></head><body>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+  body{background:#000;color:#fff;text-align:center}
+  .stars{font-size:22px;letter-spacing:8px;color:#fff}
+  header{padding:50px 20px 20px}
+  header h1{font-size:48px;letter-spacing:4px}
+  header h1 span{color:#FFD700}
+  header p{color:#aaa;margin-top:10px}
+  .badge{background:#fff;color:#000;display:inline-block;padding:8px 18px;border-radius:20px;font-weight:bold;margin-top:15px}
+  .produk{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;padding:30px 15px}
+  .card{background:#111;border:1px solid #333;border-radius:15px;padding:20px;width:160px}
+  .card h3{font-size:18px;margin:10px 0 5px}
+  .card p{color:#aaa;font-size:13px}
+  .card b{color:#FFD700;font-size:16px}
+  .btn{display:block;background:#25D366;color:#fff;text-decoration:none;padding:12px;border-radius:10px;margin-top:12px;font-weight:bold}
+  .cara{background:#111;margin:20px;padding:20px;border-radius:15px;text-align:left}
+  .cara h2{text-align:center;margin-bottom:15px}
+  .cara p{margin:8px 0;color:#ddd}
+  footer{padding:20px;color:#777;font-size:13px}
+  .wa-float{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;padding:14px 20px;border-radius:50px;text-decoration:none;font-weight:bold;box-shadow:0 5px 15px rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
 
-<div class="bg">SANZZZ PANEL<br><span style="font-size:13px">Klik tombol S di kiri</span></div>
-<button id="floatBtn" onclick="panel.classList.toggle('buka')">S</button>
+<header>
+  <div class="stars">★ ★ ★ ★ ★</div>
+  <h1>SANZ <span>STOR</span></h1>
+  <p>⭐ Toko Terpercaya • Fast Respon • Aman 100% ⭐</p>
+  <div class="badge">★ OPEN 48 JAM / 2 HARI ★</div>
+</header>
 
-<div class="panel" id="panel">
-<div class="side">
-<div class="aktif" onclick="buka(this,'aim')"><b>◎</b>Aim</div>
-<div onclick="buka(this,'visual')"><b>👁</b>Visuals</div>
-<div onclick="buka(this,'misc')"><b>▦</b>Misc</div>
-<div onclick="buka(this,'setting')"><b>⚙</b>Settings</div>
+<h2>🔥 PRODUK BEST SELLER 🔥</h2>
+<div class="produk">
+  <div class="card">
+    <div style="font-size:40px">💎</div>
+    <h3>Top Up Game</h3>
+    <p>ML • FF • PUBG • DLL</p>
+    <b>Mulai 5K</b>
+    <a class="btn" href="https://wa.me/6285133413136?text=Halo%20Sanz%20Stor,%20mau%20top%20up">Order</a>
+  </div>
+  <div class="card">
+    <div style="font-size:40px">👤</div>
+    <h3>Akun Game</h3>
+    <p>Akun Sultan • Murah</p>
+    <b>Mulai 20K</b>
+    <a class="btn" href="https://wa.me/6285133413136?text=Halo%20Sanz%20Stor,%20mau%20beli%20akun">Order</a>
+  </div>
+  <div class="card">
+    <div style="font-size:40px">🎁</div>
+    <h3>Jasa Joki</h3>
+    <p>Rank • Mabar • Joki</p>
+    <b>Mulai 10K</b>
+    <a class="btn" href="https://wa.me/6285133413136?text=Halo%20Sanz%20Stor,%20mau%20joki">Order</a>
+  </div>
+  <div class="card">
+    <div style="font-size:40px">💳</div>
+    <h3>Pulsa & Kuota</h3>
+    <p>All Operator</p>
+    <b>Mulai 5K</b>
+    <a class="btn" href="https://wa.me/6285133413136?text=Halo%20Sanz%20Stor,%20mau%20pulsa">Order</a>
+  </div>
 </div>
 
-<div class="main">
-<button class="close" onclick="panel.classList.remove('buka')">×</button>
-
-<div class="page aktif" id="aim">
-<h2>◎ AIM</h2>
-<div class="check" onclick="centang(this)"><div class="box on">✓</div>Master switch</div>
-<label>Aiming method</label>
-<select><option>Drag Headshot</option><option>Shotgun</option><option>SMG</option></select>
-<div class="check" onclick="centang(this)"><div class="box on">✓</div>Show FOV circle</div>
-<label>Hitbox</label><select><option>Head</option><option>Neck</option></select>
-<label>FOV <b id="vf">360.0°</b></label>
-<input type="range" min="90" max="360" value="360" oninput="vf.textContent=this.value+'.0°'">
-<label>Umum <b id="v1">185</b></label>
-<input type="range" id="s1" min="100" max="200" value="185" oninput="v1.textContent=this.value">
-<label>Red Dot <b id="v2">180</b></label>
-<input type="range" id="s2" min="100" max="200" value="180" oninput="v2.textContent=this.value">
-<label>Hit chance <b id="vh">20%</b></label>
-<input type="range" value="20" oninput="vh.textContent=this.value+'%'">
+<div class="cara">
+  <h2>📦 CARA ORDER</h2>
+  <p>1. Pilih produk yang kamu mau</p>
+  <p>2. Klik tombol Order / WA</p>
+  <p>3. Kirim bukti & tunggu diproses</p>
+  <p>4. Done! Dijamin aman & cepat</p>
 </div>
 
-<div class="page" id="visual">
-<h2>👁 VISUALS</h2>
-<div class="check" onclick="centang(this)"><div class="box on">✓</div>Health</div>
-<div class="check" onclick="centang(this)"><div class="box"></div>Nickname</div>
-<div class="check" onclick="centang(this)"><div class="box on">✓</div>Distance</div>
-<div class="check" onclick="centang(this)"><div class="box"></div>Skeleton</div>
-<label>Text size <b>12.0px</b></label><input type="range" value="35">
-</div>
+<p style="font-size:20px">⭐⭐⭐⭐⭐</p>
+<p style="color:#aaa">Testimoni: 100+ Customer Puas!</p>
 
-<div class="page" id="misc">
-<h2>▦ MISC</h2>
-<div class="check" onclick="centang(this)"><div class="box"></div>Anti Lag</div>
-<div class="check" onclick="centang(this)"><div class="box"></div>HUD 3 Jari</div>
-<div class="check" onclick="centang(this)"><div class="box"></div>DPI 520</div>
-</div>
+<footer>
+  © 2026 SANZ STOR<br>
+  WA: +62 851-3341-3136<br>
+  Melayani 48 Jam / 2 Hari Nonstop
+</footer>
 
-<div class="page" id="setting">
-<h2>⚙ SETTINGS</h2>
-<p style="font-size:12px;line-height:1.7">SANZZZ PANEL V3.0<br>Subscription: <b style="color:#ff5a00">Aktif</b></p>
-<button class="btn" onclick="location.href='https://wa.me/6285133413136?text=Bang%20mau%20order%20jasteb%20FF'">Order Jasteb via WA</button>
-</div>
+<a class="wa-float" href="https://wa.me/6285133413136?text=Halo%20Sanz%20Stor!">💬 Chat WA</a>
 
-<button class="btn" onclick="apply()">Save settings</button>
-<div id="status"></div>
-</div></div>
-
-<script>
-function buka(el,id){document.querySelectorAll('.side div').forEach(x=>x.classList.remove('aktif'));el.classList.add('aktif');document.querySelectorAll('.page').forEach(x=>x.classList.remove('aktif'));document.getElementById(id).classList.add('aktif')}
-function centang(el){let b=el.querySelector('.box');b.classList.toggle('on');b.textContent=b.classList.contains('on')?'✓':''}
-function apply(){navigator.clipboard.writeText('Umum:'+s1.value+' Red Dot:'+s2.value+' DPI:520');status.textContent='✅ Settings saved'}
-</script></body></html>
+</body>
+</html>
