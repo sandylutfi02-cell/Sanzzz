@@ -25,5 +25,5 @@ button{background:#22c55e;color:white;border:0;padding:14px 28px;border-radius:1
 <p>Kirim ID FF kamu ke admin buat order</p>
 <button onclick="alert('Nanti tombol ini kita sambungin ke WhatsApp kamu')">ORDER SEKARANG</button>
 <p>© 2026 SANZZ STORE</p>
-</body>
+</body><script>document.querySelectorAll('button').forEach(b=>b.onclick=()=>{let c=b.closest('.card');window.open('https://wa.me/628213888322?text='+encodeURIComponent('Halo bang, saya mau order '+(c?c.innerText.replace(/\n/g,' - '):'')))})</script>
 </html>
