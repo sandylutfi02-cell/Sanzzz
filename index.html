@@ -3,28 +3,34 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SANZZZ PANEL</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#111;font-family:Arial;color:#ddd}
-.panel{display:flex;max-width:760px;margin:18px auto;background:#0a0e1a;border-radius:6px;overflow:hidden;min-height:92vh}
-.side{width:92px;background:#080b14;padding:14px 0;text-align:center;flex-shrink:0}
-.side div{padding:16px 4px;font-size:12px;color:#8a90a5;cursor:pointer;border-right:2px solid transparent}
-.side div.aktif{color:#fff;border-right-color:#ff5a00;background:#101625}
-.side b{display:block;font-size:18px;margin-bottom:4px}
-.main{flex:1;padding:18px}
-h2{margin:0 0 18px;font-size:14px;color:#ff5a00;letter-spacing:1px}
-h2 span{color:#777;font-weight:normal;letter-spacing:0}
-label{font-size:12px;color:#9aa0b5;display:block;margin:14px 0 6px}
+*{box-sizing:border-box}body{margin:0;background:#0b1020;font-family:Arial;color:#ddd;overflow:hidden}
+.bg{height:100vh;display:flex;align-items:center;justify-content:center;color:#39415e;font-size:28px;font-weight:bold;text-align:center;padding:20px}
+#floatBtn{position:fixed;left:16px;top:45%;width:56px;height:56px;border-radius:50%;background:#ff5a00;color:#fff;border:3px solid #fff;font-weight:bold;z-index:9;box-shadow:0 0 18px #ff5a00;cursor:pointer}
+.panel{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:92%;max-width:700px;max-height:88vh;background:#0a0e1a;border-radius:8px;overflow:hidden;z-index:10;box-shadow:0 0 30px #000}
+.panel.buka{display:flex}
+.side{width:82px;background:#080b14;padding:12px 0;text-align:center;flex-shrink:0}
+.side div{padding:15px 3px;font-size:11px;color:#8a90a5;cursor:pointer}
+.side div.aktif{color:#fff;border-right:2px solid #ff5a00;background:#101625}
+.side b{display:block;font-size:17px}
+.main{flex:1;padding:16px;overflow:auto}
+h2{margin:0 0 14px;font-size:13px;color:#ff5a00}
+label{font-size:12px;color:#9aa0b5;display:block;margin:13px 0 5px}
 label b{color:#ff5a00}
 select{width:100%;background:#171d2e;color:#ccc;border:0;padding:10px;border-radius:4px}
 input[type=range]{width:100%;accent-color:#ff5a00}
-.check{display:flex;align-items:center;gap:9px;padding:8px 0;font-size:13px;cursor:pointer}
-.box{width:16px;height:16px;background:#222a3f;border-radius:3px;text-align:center;line-height:16px;color:#fff;font-size:12px}
+.check{display:flex;gap:9px;align-items:center;padding:7px 0;font-size:13px;cursor:pointer}
+.box{width:16px;height:16px;background:#222a3f;border-radius:3px;text-align:center;line-height:16px;font-size:12px;color:#fff}
 .box.on{background:#ff5a00}
-.btn{width:100%;background:#ff5a00;color:#fff;border:0;padding:12px;border-radius:4px;font-weight:bold;margin-top:16px;cursor:pointer}
-#status{color:#ff5a00;font-size:12px;margin-top:10px}
+.btn{width:100%;background:#ff5a00;color:#fff;border:0;padding:11px;border-radius:4px;font-weight:bold;margin-top:14px}
+.close{float:right;background:none;border:0;color:#fff;font-size:18px}
 .page{display:none}.page.aktif{display:block}
+#status{color:#ff5a00;font-size:12px;margin-top:8px}
 </style></head><body>
 
-<div class="panel">
+<div class="bg">SANZZZ PANEL<br><span style="font-size:13px">Klik tombol S di kiri</span></div>
+<button id="floatBtn" onclick="panel.classList.toggle('buka')">S</button>
+
+<div class="panel" id="panel">
 <div class="side">
 <div class="aktif" onclick="buka(this,'aim')"><b>◎</b>Aim</div>
 <div onclick="buka(this,'visual')"><b>👁</b>Visuals</div>
@@ -33,50 +39,44 @@ input[type=range]{width:100%;accent-color:#ff5a00}
 </div>
 
 <div class="main">
+<button class="close" onclick="panel.classList.remove('buka')">×</button>
+
 <div class="page aktif" id="aim">
-<h2>◎ AIM <span>Sensitivity settings.</span></h2>
+<h2>◎ AIM</h2>
 <div class="check" onclick="centang(this)"><div class="box on">✓</div>Master switch</div>
 <label>Aiming method</label>
-<select><option>Drag Headshot</option><option>Shotgun</option><option>MP40 / SMG</option><option>Sniper</option></select>
+<select><option>Drag Headshot</option><option>Shotgun</option><option>SMG</option></select>
 <div class="check" onclick="centang(this)"><div class="box on">✓</div>Show FOV circle</div>
-<label>Hitbox</label>
-<select id="hitbox"><option>Head</option><option>Neck</option><option>Nearest</option></select>
-<label>Target priority</label>
-<select><option>Closest to crosshair</option><option>Lowest HP</option></select>
-<label>FOV <b id="vfov">360.0°</b></label>
-<input type="range" min="90" max="360" value="360" oninput="vfov.textContent=this.value+'.0°'">
+<label>Hitbox</label><select><option>Head</option><option>Neck</option></select>
+<label>FOV <b id="vf">360.0°</b></label>
+<input type="range" min="90" max="360" value="360" oninput="vf.textContent=this.value+'.0°'">
 <label>Umum <b id="v1">185</b></label>
 <input type="range" id="s1" min="100" max="200" value="185" oninput="v1.textContent=this.value">
 <label>Red Dot <b id="v2">180</b></label>
 <input type="range" id="s2" min="100" max="200" value="180" oninput="v2.textContent=this.value">
 <label>Hit chance <b id="vh">20%</b></label>
-<input type="range" min="0" max="100" value="20" oninput="vh.textContent=this.value+'%'">
+<input type="range" value="20" oninput="vh.textContent=this.value+'%'">
 </div>
 
 <div class="page" id="visual">
-<h2>👁 VISUALS <span>Visual improvements.</span></h2>
+<h2>👁 VISUALS</h2>
 <div class="check" onclick="centang(this)"><div class="box on">✓</div>Health</div>
 <div class="check" onclick="centang(this)"><div class="box"></div>Nickname</div>
 <div class="check" onclick="centang(this)"><div class="box on">✓</div>Distance</div>
 <div class="check" onclick="centang(this)"><div class="box"></div>Skeleton</div>
-<div class="check" onclick="centang(this)"><div class="box on">✓</div>Nearby enemies count</div>
-<label>Counter text size <b>25.0px</b></label><input type="range" value="70">
 <label>Text size <b>12.0px</b></label><input type="range" value="35">
 </div>
 
 <div class="page" id="misc">
-<h2>▦ MISC <span>Game enhancements.</span></h2>
-<p style="font-size:12px;color:#888">Setting tambahan buat HP kentang.</p>
-<div class="check" onclick="centang(this)"><div class="box"></div>No fog / Anti lag</div>
+<h2>▦ MISC</h2>
+<div class="check" onclick="centang(this)"><div class="box"></div>Anti Lag</div>
 <div class="check" onclick="centang(this)"><div class="box"></div>HUD 3 Jari</div>
-<div class="check" onclick="centang(this)"><div class="box"></div>Aspect ratio</div>
 <div class="check" onclick="centang(this)"><div class="box"></div>DPI 520</div>
 </div>
 
 <div class="page" id="setting">
-<h2>⚙ SETTINGS <span>Configure options.</span></h2>
-<p style="font-size:12px;line-height:1.7">SANZZZ PANEL V3.0<br>Subscription: <b style="color:#ff5a00">Aktif</b><br>Build for FF sensitivity</p>
-<label>Language</label><select><option>Indonesia</option><option>English</option></select>
+<h2>⚙ SETTINGS</h2>
+<p style="font-size:12px;line-height:1.7">SANZZZ PANEL V3.0<br>Subscription: <b style="color:#ff5a00">Aktif</b></p>
 <button class="btn" onclick="location.href='https://wa.me/6285133413136?text=Bang%20mau%20order%20jasteb%20FF'">Order Jasteb via WA</button>
 </div>
 
@@ -85,13 +85,7 @@ input[type=range]{width:100%;accent-color:#ff5a00}
 </div></div>
 
 <script>
-function buka(el,id){
-document.querySelectorAll('.side div').forEach(x=>x.classList.remove('aktif'));el.classList.add('aktif');
-document.querySelectorAll('.page').forEach(x=>x.classList.remove('aktif'));document.getElementById(id).classList.add('aktif');
-}
+function buka(el,id){document.querySelectorAll('.side div').forEach(x=>x.classList.remove('aktif'));el.classList.add('aktif');document.querySelectorAll('.page').forEach(x=>x.classList.remove('aktif'));document.getElementById(id).classList.add('aktif')}
 function centang(el){let b=el.querySelector('.box');b.classList.toggle('on');b.textContent=b.classList.contains('on')?'✓':''}
-function apply(){
-navigator.clipboard.writeText(`SANZZZ PANEL\nUmum:${s1.value}\nRed Dot:${s2.value}\nDPI:520`);
-status.textContent='✅ Settings saved, sensitivitas tersalin';
-}
+function apply(){navigator.clipboard.writeText('Umum:'+s1.value+' Red Dot:'+s2.value+' DPI:520');status.textContent='✅ Settings saved'}
 </script></body></html>
