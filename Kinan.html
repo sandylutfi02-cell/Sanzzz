@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buat Kinan</title>
+<style>
+body{margin:0;font-family:Arial;background:#ffe6f0;display:flex;justify-content:center;align-items:center;min-height:100vh;text-align:center;padding:20px}
+.card{background:white;padding:25px;border-radius:20px;max-width:420px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+h1{color:#ff4d88}
+input{padding:12px;width:85%;border:2px solid #ff8fab;border-radius:12px;font-size:16px;text-align:center;outline:none}
+button{background:#ff4d88;color:white;border:none;padding:12px 25px;border-radius:20px;font-size:16px;margin-top:15px;cursor:pointer}
+.page{display:none}.page.active{display:block}
+.opt{display:block;width:100%;background:#fff0f5;color:#333;border:2px solid #ffb3cc;padding:12px;border-radius:12px;margin-top:10px;cursor:pointer;font-size:15px}
+</style>
+</head>
+<body>
+<div class="card">
+
+<div class="page active" id="p1">
+<h1>Hai! 👋</h1><p><b>Masukin Nama Kamu</b></p>
+<input id="nama" placeholder="Tulis nama kamu...">
+<br><button onclick="next('p1','p2')">OK</button>
+</div>
+
+<div class="page" id="p2">
+<h1>Hai Kinan! 💖</h1>
+<p>Aku bikin ini khusus buat kamu, karena kamu baik banget dan seru banget jadi temen!</p>
+<p>Dari awal kenal sampe sekarang, kamu tuh temen yang paling asik. Kalo lagi bosen, jadi seru kalo ada kamu. Kalo lagi sedih, kamu bisa bikin ketawa lagi.</p>
+<p>Makanya aku bikin web ini lama-lama, biar kamu bacanya juga lama hehe 😁</p>
+<button onclick="next('p2','p3')">Lanjut ➡️</button>
+</div>
+
+<div class="page" id="p3">
+<h1>3 Alasan Kamu Temen Terbaik ⭐</h1>
+<p><b>1. Baik banget</b><br>Suka nolongin temen, ga pelit senyum.</p>
+<p><b>2. Seru banget</b><br>Kalo ngobrol sama kamu ga pernah bosen.</p>
+<p><b>3. Pinter banget</b><br>Belajarnya rajin, suka bantuin kalo ada yang susah.</p>
+<button onclick="next('p3','p4')">Lanjut ➡️</button>
+</div>
+
+<div class="page" id="p4">
+<h1>Game Tebak-tebakan! 🎮</h1>
+<p><b>Siapa temen paling seru di kelas 6?</b></p>
+<button class="opt" onclick="salah()">A. Upin Ipin</button>
+<button class="opt" onclick="salah()">B. Spongebob</button>
+<button class="opt" onclick="next('p4','p5')">C. Kinan 😍</button>
+<p id="msg" style="color:red"></p>
+</div>
+
+<div class="page" id="p5">
+<h1>SURPRISE! 🎁</h1>
+<p style="font-size:50px">🎉⭐💖</p>
+<p><b>Kamu Berhasil!</b></p>
+<p>Makasih udah jadi temen terbaik aku ya Kinan! Semoga kita tetep temenan terus sampe gede!</p>
+<p>Kamu emang yang terbaik! ⭐</p>
+<button onclick="alert('Yeay! Kamu temen terbaik!')">Klik Disini ⭐</button>
+</div>
+
+</div>
+<script>
+function next(a,b){document.getElementById(a).classList.remove('active');document.getElementById(b).classList.add('active');window.scrollTo(0,0)}
+function salah(){document.getElementById('msg').innerText='Yah salah! Coba lagi 😝'}
+</script>
+</body>
+</html>
