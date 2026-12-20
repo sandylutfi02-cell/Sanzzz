@@ -3,67 +3,95 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SANZZZ PANEL</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#050508;color:#fff;font-family:Arial}
-.top{padding:16px;text-align:center;background:#0d0d16;border-bottom:2px solid #ff1e1e}
-.top h1{margin:0;font-size:26px;letter-spacing:3px}.top span{color:#ff1e1e}
-.top small{color:#888}
-.wrap{max-width:480px;margin:auto;padding:14px}
-.menu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
-.menu button{padding:12px;border-radius:10px;border:1px solid #2a2a3a;background:#12121c;color:#fff;font-weight:bold}
-.menu button.aktif{background:#ff1e1e}
-.card{background:#0d0d16;border:1px solid #232333;border-radius:14px;padding:16px}
-.row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #1c1c2a}
-.row small{color:#888;display:block;margin-top:3px}
-.sw{width:52px;height:28px;background:#333;border-radius:20px;position:relative;cursor:pointer;flex-shrink:0}
-.sw:after{content:'';width:22px;height:22px;background:#fff;border-radius:50%;position:absolute;top:3px;left:3px;transition:.2s}
-.sw.on{background:#ff1e1e}.sw.on:after{left:27px}
-label{display:flex;justify-content:space-between;margin-top:14px}
-input[type=range]{width:100%;accent-color:#ff1e1e;height:28px}
-.apply{width:100%;padding:15px;margin-top:16px;border:0;border-radius:12px;background:linear-gradient(90deg,#ff1e1e,#ff6a00);color:#fff;font-weight:bold;font-size:16px}
-.wa{width:100%;padding:14px;margin-top:10px;border:0;border-radius:12px;background:#25d366;color:#fff;font-weight:bold}
-#status{text-align:center;color:#ffcc00;margin-top:12px;font-weight:bold}
+*{box-sizing:border-box}body{margin:0;background:#111;font-family:Arial;color:#ddd}
+.panel{display:flex;max-width:760px;margin:18px auto;background:#0a0e1a;border-radius:6px;overflow:hidden;min-height:92vh}
+.side{width:92px;background:#080b14;padding:14px 0;text-align:center;flex-shrink:0}
+.side div{padding:16px 4px;font-size:12px;color:#8a90a5;cursor:pointer;border-right:2px solid transparent}
+.side div.aktif{color:#fff;border-right-color:#ff5a00;background:#101625}
+.side b{display:block;font-size:18px;margin-bottom:4px}
+.main{flex:1;padding:18px}
+h2{margin:0 0 18px;font-size:14px;color:#ff5a00;letter-spacing:1px}
+h2 span{color:#777;font-weight:normal;letter-spacing:0}
+label{font-size:12px;color:#9aa0b5;display:block;margin:14px 0 6px}
+label b{color:#ff5a00}
+select{width:100%;background:#171d2e;color:#ccc;border:0;padding:10px;border-radius:4px}
+input[type=range]{width:100%;accent-color:#ff5a00}
+.check{display:flex;align-items:center;gap:9px;padding:8px 0;font-size:13px;cursor:pointer}
+.box{width:16px;height:16px;background:#222a3f;border-radius:3px;text-align:center;line-height:16px;color:#fff;font-size:12px}
+.box.on{background:#ff5a00}
+.btn{width:100%;background:#ff5a00;color:#fff;border:0;padding:12px;border-radius:4px;font-weight:bold;margin-top:16px;cursor:pointer}
+#status{color:#ff5a00;font-size:12px;margin-top:10px}
+.page{display:none}.page.aktif{display:block}
 </style></head><body>
 
-<div class="top"><h1>SANZ<span>ZZZ</span> PANEL</h1><small>FF SENSITIVITY PANEL • V3.0</small></div>
-
-<div class="wrap">
-<div class="menu">
-<button class="aktif" onclick="tab(this)">🎯 AIM</button>
-<button onclick="tab(this)">⚡ LAG</button>
-<button onclick="tab(this)">💎 JASTEB</button>
+<div class="panel">
+<div class="side">
+<div class="aktif" onclick="buka(this,'aim')"><b>◎</b>Aim</div>
+<div onclick="buka(this,'visual')"><b>👁</b>Visuals</div>
+<div onclick="buka(this,'misc')"><b>▦</b>Misc</div>
+<div onclick="buka(this,'setting')"><b>⚙</b>Settings</div>
 </div>
 
-<div class="card">
-<div class="row"><div><b>Mode Headshot</b><small>Sensi drag naik otomatis</small></div><div class="sw" onclick="toggle(this,'headshot')"></div></div>
-<div class="row"><div><b>Drag Sensi</b><small>Buat shotgun / MP40</small></div><div class="sw" onclick="toggle(this,'drag')"></div></div>
-<div class="row"><div><b>Anti Lag</b><small>Setting grafis smooth</small></div><div class="sw" onclick="toggle(this,'lag')"></div></div>
-<div class="row"><div><b>HUD 3 Jari</b><small>Layout tombol pro</small></div><div class="sw" onclick="toggle(this,'hud')"></div></div>
-
+<div class="main">
+<div class="page aktif" id="aim">
+<h2>◎ AIM <span>Sensitivity settings.</span></h2>
+<div class="check" onclick="centang(this)"><div class="box on">✓</div>Master switch</div>
+<label>Aiming method</label>
+<select><option>Drag Headshot</option><option>Shotgun</option><option>MP40 / SMG</option><option>Sniper</option></select>
+<div class="check" onclick="centang(this)"><div class="box on">✓</div>Show FOV circle</div>
+<label>Hitbox</label>
+<select id="hitbox"><option>Head</option><option>Neck</option><option>Nearest</option></select>
+<label>Target priority</label>
+<select><option>Closest to crosshair</option><option>Lowest HP</option></select>
+<label>FOV <b id="vfov">360.0°</b></label>
+<input type="range" min="90" max="360" value="360" oninput="vfov.textContent=this.value+'.0°'">
 <label>Umum <b id="v1">185</b></label>
 <input type="range" id="s1" min="100" max="200" value="185" oninput="v1.textContent=this.value">
 <label>Red Dot <b id="v2">180</b></label>
 <input type="range" id="s2" min="100" max="200" value="180" oninput="v2.textContent=this.value">
-<label>Scope 2x <b id="v3">170</b></label>
-<input type="range" id="s3" min="90" max="200" value="170" oninput="v3.textContent=this.value">
+<label>Hit chance <b id="vh">20%</b></label>
+<input type="range" min="0" max="100" value="20" oninput="vh.textContent=this.value+'%'">
+</div>
 
-<button class="apply" onclick="apply()">APPLY SETTING</button>
-<div id="status">Status: Belum di-apply</div>
-<button class="wa" onclick="location.href='https://wa.me/6285133413136?text=Bang%20mau%20order%20jasteb%20FF'">ORDER JASTEB VIA WA</button>
+<div class="page" id="visual">
+<h2>👁 VISUALS <span>Visual improvements.</span></h2>
+<div class="check" onclick="centang(this)"><div class="box on">✓</div>Health</div>
+<div class="check" onclick="centang(this)"><div class="box"></div>Nickname</div>
+<div class="check" onclick="centang(this)"><div class="box on">✓</div>Distance</div>
+<div class="check" onclick="centang(this)"><div class="box"></div>Skeleton</div>
+<div class="check" onclick="centang(this)"><div class="box on">✓</div>Nearby enemies count</div>
+<label>Counter text size <b>25.0px</b></label><input type="range" value="70">
+<label>Text size <b>12.0px</b></label><input type="range" value="35">
+</div>
+
+<div class="page" id="misc">
+<h2>▦ MISC <span>Game enhancements.</span></h2>
+<p style="font-size:12px;color:#888">Setting tambahan buat HP kentang.</p>
+<div class="check" onclick="centang(this)"><div class="box"></div>No fog / Anti lag</div>
+<div class="check" onclick="centang(this)"><div class="box"></div>HUD 3 Jari</div>
+<div class="check" onclick="centang(this)"><div class="box"></div>Aspect ratio</div>
+<div class="check" onclick="centang(this)"><div class="box"></div>DPI 520</div>
+</div>
+
+<div class="page" id="setting">
+<h2>⚙ SETTINGS <span>Configure options.</span></h2>
+<p style="font-size:12px;line-height:1.7">SANZZZ PANEL V3.0<br>Subscription: <b style="color:#ff5a00">Aktif</b><br>Build for FF sensitivity</p>
+<label>Language</label><select><option>Indonesia</option><option>English</option></select>
+<button class="btn" onclick="location.href='https://wa.me/6285133413136?text=Bang%20mau%20order%20jasteb%20FF'">Order Jasteb via WA</button>
+</div>
+
+<button class="btn" onclick="apply()">Save settings</button>
+<div id="status"></div>
 </div></div>
 
 <script>
-function tab(el){document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('aktif'));el.classList.add('aktif')}
-function toggle(el,fitur){
-el.classList.toggle('on');
-let on=el.classList.contains('on');
-if(fitur=='headshot'&&on){s1.value=195;s2.value=190}
-if(fitur=='drag'&&on){s1.value=200;s2.value=195}
-if(!on){s1.value=185;s2.value=180}
-v1.textContent=s1.value;v2.textContent=s2.value;
+function buka(el,id){
+document.querySelectorAll('.side div').forEach(x=>x.classList.remove('aktif'));el.classList.add('aktif');
+document.querySelectorAll('.page').forEach(x=>x.classList.remove('aktif'));document.getElementById(id).classList.add('aktif');
 }
+function centang(el){let b=el.querySelector('.box');b.classList.toggle('on');b.textContent=b.classList.contains('on')?'✓':''}
 function apply(){
-let teks=`SANZZZ PANEL\nUmum:${s1.value}\nRed Dot:${s2.value}\nScope 2x:${s3.value}\nDPI:520\nTombol:48%`;
-navigator.clipboard.writeText(teks);
-status.textContent='✅ Setting tersalin, paste / atur di FF kamu';
+navigator.clipboard.writeText(`SANZZZ PANEL\nUmum:${s1.value}\nRed Dot:${s2.value}\nDPI:520`);
+status.textContent='✅ Settings saved, sensitivitas tersalin';
 }
 </script></body></html>
