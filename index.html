@@ -1,47 +1,69 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Panel Sanzzz FF</title>
+<title>SANZZZ PANEL</title>
 <style>
-body{background:#0a0a0f;color:#fff;font-family:Arial;margin:0;padding:20px}
-.box{max-width:420px;margin:auto;background:#15151f;border:1px solid #ff2a2a;border-radius:16px;padding:20px}
-h1{text-align:center;color:#ff2a2a;margin:0} p{text-align:center;color:#aaa}
-label{display:block;margin-top:16px} input,select{width:100%}
-select{padding:12px;border-radius:10px;background:#222;color:#fff;border:0}
-button{width:100%;padding:15px;margin-top:18px;border:0;border-radius:12px;background:#ff2a2a;color:#fff;font-weight:bold;font-size:16px}
-.wa{background:#25d366} .hasil{background:#222;padding:14px;border-radius:12px;margin-top:16px;line-height:1.7}
+*{box-sizing:border-box}body{margin:0;background:#050508;color:#fff;font-family:Arial}
+.top{padding:16px;text-align:center;background:#0d0d16;border-bottom:2px solid #ff1e1e}
+.top h1{margin:0;font-size:26px;letter-spacing:3px}.top span{color:#ff1e1e}
+.top small{color:#888}
+.wrap{max-width:480px;margin:auto;padding:14px}
+.menu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
+.menu button{padding:12px;border-radius:10px;border:1px solid #2a2a3a;background:#12121c;color:#fff;font-weight:bold}
+.menu button.aktif{background:#ff1e1e}
+.card{background:#0d0d16;border:1px solid #232333;border-radius:14px;padding:16px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #1c1c2a}
+.row small{color:#888;display:block;margin-top:3px}
+.sw{width:52px;height:28px;background:#333;border-radius:20px;position:relative;cursor:pointer;flex-shrink:0}
+.sw:after{content:'';width:22px;height:22px;background:#fff;border-radius:50%;position:absolute;top:3px;left:3px;transition:.2s}
+.sw.on{background:#ff1e1e}.sw.on:after{left:27px}
+label{display:flex;justify-content:space-between;margin-top:14px}
+input[type=range]{width:100%;accent-color:#ff1e1e;height:28px}
+.apply{width:100%;padding:15px;margin-top:16px;border:0;border-radius:12px;background:linear-gradient(90deg,#ff1e1e,#ff6a00);color:#fff;font-weight:bold;font-size:16px}
+.wa{width:100%;padding:14px;margin-top:10px;border:0;border-radius:12px;background:#25d366;color:#fff;font-weight:bold}
+#status{text-align:center;color:#ffcc00;margin-top:12px;font-weight:bold}
 </style></head><body>
-<div class="box">
-<h1>PANEL SANZZZ</h1><p>Sensitivitas FF • Anti Lag • HUD</p>
 
-<label>HP Kamu</label>
-<select id="hp" onchange="hitung()">
-<option value="kentang">HP Kentang 2-3GB</option>
-<option value="mid" selected>HP Mid 4-6GB</option>
-<option value="flagship">HP Flagship 8GB+</option>
-</select>
+<div class="top"><h1>SANZ<span>ZZZ</span> PANEL</h1><small>FF SENSITIVITY PANEL • V3.0</small></div>
 
-<label>Umum: <b id="v1">95</b></label>
-<input type="range" min="80" max="100" value="95" id="s1" oninput="hitung()">
-<label>Red Dot: <b id="v2">92</b></label>
-<input type="range" min="80" max="100" value="92" id="s2" oninput="hitung()">
-<label>Scope 2x: <b id="v3">88</b></label>
-<input type="range" min="70" max="100" value="88" id="s3" oninput="hitung()">
-<label>Scope 4x: <b id="v4">85</b></label>
-<input type="range" min="70" max="100" value="85" id="s4" oninput="hitung()">
-
-<div class="hasil" id="hasil"></div>
-<button onclick="salin()">SALIN SENSITIVITAS</button>
-<button class="wa" onclick="location.href='https://wa.me/6285133413136?text=Bang%20mau%20order%20jasteb%20FF'">ORDER JASTEB VIA WA</button>
+<div class="wrap">
+<div class="menu">
+<button class="aktif" onclick="tab(this)">🎯 AIM</button>
+<button onclick="tab(this)">⚡ LAG</button>
+<button onclick="tab(this)">💎 JASTEB</button>
 </div>
+
+<div class="card">
+<div class="row"><div><b>Mode Headshot</b><small>Sensi drag naik otomatis</small></div><div class="sw" onclick="toggle(this,'headshot')"></div></div>
+<div class="row"><div><b>Drag Sensi</b><small>Buat shotgun / MP40</small></div><div class="sw" onclick="toggle(this,'drag')"></div></div>
+<div class="row"><div><b>Anti Lag</b><small>Setting grafis smooth</small></div><div class="sw" onclick="toggle(this,'lag')"></div></div>
+<div class="row"><div><b>HUD 3 Jari</b><small>Layout tombol pro</small></div><div class="sw" onclick="toggle(this,'hud')"></div></div>
+
+<label>Umum <b id="v1">185</b></label>
+<input type="range" id="s1" min="100" max="200" value="185" oninput="v1.textContent=this.value">
+<label>Red Dot <b id="v2">180</b></label>
+<input type="range" id="s2" min="100" max="200" value="180" oninput="v2.textContent=this.value">
+<label>Scope 2x <b id="v3">170</b></label>
+<input type="range" id="s3" min="90" max="200" value="170" oninput="v3.textContent=this.value">
+
+<button class="apply" onclick="apply()">APPLY SETTING</button>
+<div id="status">Status: Belum di-apply</div>
+<button class="wa" onclick="location.href='https://wa.me/6285133413136?text=Bang%20mau%20order%20jasteb%20FF'">ORDER JASTEB VIA WA</button>
+</div></div>
+
 <script>
-function hitung(){
-let hp=document.getElementById('hp').value;
-let dpi=hp=='kentang'?480:hp=='mid'?520:560;
-let a=s1.value,b=s2.value,c=s3.value,d=s4.value;
-v1.textContent=a;v2.textContent=b;v3.textContent=c;v4.textContent=d;
-hasil.innerHTML=`Umum: ${a}<br>Red Dot: ${b}<br>Scope 2x: ${c}<br>Scope 4x: ${d}<br>DPI: ${dpi}<br>Tombol Tembak: 48%`;
+function tab(el){document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('aktif'));el.classList.add('aktif')}
+function toggle(el,fitur){
+el.classList.toggle('on');
+let on=el.classList.contains('on');
+if(fitur=='headshot'&&on){s1.value=195;s2.value=190}
+if(fitur=='drag'&&on){s1.value=200;s2.value=195}
+if(!on){s1.value=185;s2.value=180}
+v1.textContent=s1.value;v2.textContent=s2.value;
 }
-function salin(){navigator.clipboard.writeText(hasil.innerText);alert('Sensitivitas tersalin!')}
-hitung();
+function apply(){
+let teks=`SANZZZ PANEL\nUmum:${s1.value}\nRed Dot:${s2.value}\nScope 2x:${s3.value}\nDPI:520\nTombol:48%`;
+navigator.clipboard.writeText(teks);
+status.textContent='✅ Setting tersalin, paste / atur di FF kamu';
+}
 </script></body></html>
