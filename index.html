@@ -1,36 +1,47 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sanzzz - Sensitivitas FF</title>
+<html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel Sanzzz FF</title>
 <style>
-body{margin:0;font-family:Arial,sans-serif;color:white;text-align:center;background:url('https://images.unsplash.com/photo-1541562232579-512a21360020?w=800') center/cover fixed;min-height:100vh}
-.overlay{background:rgba(0,0,0,.65);min-height:100vh;padding:30px 15px;box-sizing:border-box}
-h1{color:#00e5ff;font-size:32px;margin:10px 0}
-.card{background:rgba(255,255,255,.12);border:1px solid #00e5ff;border-radius:15px;padding:20px;margin:20px auto;max-width:400px}
-.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.2)}
-.btn{display:block;background:#25D366;color:white;text-decoration:none;font-weight:bold;padding:16px;border-radius:12px;max-width:400px;margin:20px auto;font-size:18px}
-</style>
-</head>
-<body>
-<div class="overlay">
-<h1>SANZZZ</h1>
-<p>Sensitivitas FF Auto Headshot</p>
-<div class="card">
-<h2>Sensitivitas</h2>
-<div class="row"><span>Umum</span><b>185</b></div>
-<div class="row"><span>Red Dot</span><b>170</b></div>
-<div class="row"><span>Scope 2x</span><b>165</b></div>
-<div class="row"><span>Scope 4x</span><b>160</b></div>
-<div class="row"><span>Sniper</span><b>155</b></div>
-<div class="row"><span>Free Look</span><b>120</b></div>
+body{background:#0a0a0f;color:#fff;font-family:Arial;margin:0;padding:20px}
+.box{max-width:420px;margin:auto;background:#15151f;border:1px solid #ff2a2a;border-radius:16px;padding:20px}
+h1{text-align:center;color:#ff2a2a;margin:0} p{text-align:center;color:#aaa}
+label{display:block;margin-top:16px} input,select{width:100%}
+select{padding:12px;border-radius:10px;background:#222;color:#fff;border:0}
+button{width:100%;padding:15px;margin-top:18px;border:0;border-radius:12px;background:#ff2a2a;color:#fff;font-weight:bold;font-size:16px}
+.wa{background:#25d366} .hasil{background:#222;padding:14px;border-radius:12px;margin-top:16px;line-height:1.7}
+</style></head><body>
+<div class="box">
+<h1>PANEL SANZZZ</h1><p>Sensitivitas FF • Anti Lag • HUD</p>
+
+<label>HP Kamu</label>
+<select id="hp" onchange="hitung()">
+<option value="kentang">HP Kentang 2-3GB</option>
+<option value="mid" selected>HP Mid 4-6GB</option>
+<option value="flagship">HP Flagship 8GB+</option>
+</select>
+
+<label>Umum: <b id="v1">95</b></label>
+<input type="range" min="80" max="100" value="95" id="s1" oninput="hitung()">
+<label>Red Dot: <b id="v2">92</b></label>
+<input type="range" min="80" max="100" value="92" id="s2" oninput="hitung()">
+<label>Scope 2x: <b id="v3">88</b></label>
+<input type="range" min="70" max="100" value="88" id="s3" oninput="hitung()">
+<label>Scope 4x: <b id="v4">85</b></label>
+<input type="range" min="70" max="100" value="85" id="s4" oninput="hitung()">
+
+<div class="hasil" id="hasil"></div>
+<button onclick="salin()">SALIN SENSITIVITAS</button>
+<button class="wa" onclick="location.href='https://wa.me/6285133413136?text=Bang%20mau%20order%20jasteb%20FF'">ORDER JASTEB VIA WA</button>
 </div>
-<div class="card">
-<h2>HUD 3 Jari</h2>
-<p>Tombol tembak kanan ukuran 55%<br>Joystick ukuran 100%<br>Tombol lompat di kiri atas</p>
-</div>
-<a class="btn" href="https://wa.me/6285133413136?text=Halo%20bang,%20mau%20order%20jasteb">ORDER JASTEB VIA WA</a>
-</div>
-</body>
-</html>
+<script>
+function hitung(){
+let hp=document.getElementById('hp').value;
+let dpi=hp=='kentang'?480:hp=='mid'?520:560;
+let a=s1.value,b=s2.value,c=s3.value,d=s4.value;
+v1.textContent=a;v2.textContent=b;v3.textContent=c;v4.textContent=d;
+hasil.innerHTML=`Umum: ${a}<br>Red Dot: ${b}<br>Scope 2x: ${c}<br>Scope 4x: ${d}<br>DPI: ${dpi}<br>Tombol Tembak: 48%`;
+}
+function salin(){navigator.clipboard.writeText(hasil.innerText);alert('Sensitivitas tersalin!')}
+hitung();
+</script></body></html>
