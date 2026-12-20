@@ -3,33 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SANZZZ STORE</title>
+<title>Sanzzz - Sensitivitas FF</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#05070d url('IMG-20261220-WA5841.jpg') center top/cover no-repeat fixed;color:#fff;min-height:100vh}
-body::before{content:'';position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:0}
-@keyframes kilat{0%,100%{opacity:0}10%{opacity:.35}20%{opacity:0}35%{opacity:.25}50%{opacity:0}}
-.kilat{position:fixed;inset:0;background:radial-gradient(circle at 50% 20%,#38bdf8,transparent 60%);animation:kilat 3s infinite;z-index:1;pointer-events:none}
-.wrap{position:relative;z-index:2;max-width:480px;margin:auto;padding:70px 20px;text-align:center}
-h1{font-size:48px;font-weight:900;line-height:1;text-shadow:0 0 20px #0ea5e9}
-h1 span{color:#38bdf8}
-.harga{color:#facc15;font-size:24px;font-weight:800;margin:18px 0}
-.kotak{background:rgba(10,15,30,.85);border:1px solid #38bdf8;border-radius:18px;padding:22px;margin:22px 0;box-shadow:0 0 25px rgba(56,189,248,.45)}
-.btn{display:block;background:#22c55e;color:#fff;text-decoration:none;font-weight:900;font-size:20px;padding:16px;border-radius:14px;margin-top:16px}
-.btn2{background:#0284c7}
+body{margin:0;font-family:Arial,sans-serif;color:white;text-align:center;background:url('IMG-20261220-WA5841.jpg') center/cover fixed;min-height:100vh}
+.overlay{background:rgba(0,0,0,.65);min-height:100vh;padding:30px 15px;box-sizing:border-box}
+h1{font-size:42px;margin:10px 0;text-shadow:0 0 15px #00e5ff}
+.card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:18px;margin:15px auto;max-width:420px;text-align:left;backdrop-filter:blur(5px)}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.2);font-size:17px}
+.row b{color:#00e5ff}
+button{background:#00c853;color:white;border:0;padding:14px 24px;border-radius:30px;font-size:17px;font-weight:bold;margin-top:15px}
+a{color:white;text-decoration:none}
 </style>
 </head>
 <body>
-<div class="kilat"></div>
-<div class="wrap">
-<h1>SANZZZ<br><span>STORE</span></h1>
-<p class="harga">TOP UP CEPAT & AMAN</p>
-<div class="kotak">
-<h2>Diamond Free Fire</h2>
-<p>Proses cepat, langsung masuk</p>
-<a class="btn" href="https://wa.me/628213888322?text=Halo+bang,+mau+order+Diamond+FF">ORDER SEKARANG</a>
-<a class="btn btn2" href="https://wa.me/628213888322">CHAT ADMIN</a>
+<div class="overlay">
+<h1>SANZZZ FF</h1>
+<p>Sensitivitas Auto Headshot + HUD 3 Jari</p>
+
+<div class="card">
+<h2>🎯 Sensitivitas</h2>
+<div class="row"><span>Umum</span><b>100</b></div>
+<div class="row"><span>Red Dot</span><b>95</b></div>
+<div class="row"><span>Scope 2x</span><b>90</b></div>
+<div class="row"><span>Scope 4x</span><b>85</b></div>
+<div class="row"><span>Sniper Scope</span><b>70</b></div>
+<div class="row"><span>Lihat Sekeliling</span><b>85</b></div>
 </div>
+
+<div class="card">
+<h2>🖐️ HUD 3 Jari</h2>
+<div class="row"><span>Ukuran Tombol Tembak</span><b>55%</b></div>
+<div class="row"><span>Posisi Tombol Tembak</span><b>Kanan Bawah</b></div>
+<div class="row"><span>Tombol Lompat</span><b>Kiri Atas</b></div>
+<div class="row"><span>Tombol Jongkok</span><b>Kanan Tengah</b></div>
+<div class="row"><span>DPI HP</span><b>411 - 600</b></div>
+</div>
+
+<button onclick="navigator.clipboard.writeText('Umum 100, Red Dot 95, 2x 90, 4x 85, Sniper 70, Lihat Sekeliling 85');alert('Kesalin bang!')">SALIN SENSITIVITAS</button>
+<br>
+<button style="background:#25d366"><a href="https://wa.me/628xxxxxxxxxx">ORDER JASTEB VIA WA</a></button>
 </div>
 </body>
 </html>
