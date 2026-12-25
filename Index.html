@@ -1,0 +1,372 @@
+/ Variables used by Scriptable.
+// These must be at the very top of the file. Do not edit.
+// icon-color: deep-brown; icon-glyph: magic;
+// ========================================
+// YOMA MENU PREMIUM V5
+// COMPACT IPHONE UI
+// ========================================
+const html = `
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 12px;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top,#500000,#210000 55%,#080808);
+  color: white;
+  font-family: Arial,sans-serif;
+}
+.container {
+  max-width: 390px;
+  margin: auto;
+}
+.logo {
+  text-align: center;
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #ff2929;
+  margin-top: 12px;
+  text-shadow: 0 0 15px red;
+}
+.subtitle {
+  text-align: center;
+  color: #aaa;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-top: 5px;
+  margin-bottom: 22px;
+}
+.card {
+  background: rgba(20,5,5,.85);
+  border: 1px solid #913039;
+  border-radius: 19px;
+  padding: 17px;
+  margin-bottom: 12px;
+  box-shadow: 0 0 14px rgba(180,0,0,.15);
+}
+.loginBadge {
+  width: 145px;
+  margin: 0 auto 25px;
+  padding: 9px;
+  text-align: center;
+  border: 1px solid #a52a36;
+  border-radius: 25px;
+  color: #ff6673;
+  letter-spacing: 3px;
+  font-size: 10px;
+}
+.welcome {
+  text-align: center;
+  font-size: 21px;
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+input {
+  width: 100%;
+  height: 49px;
+  padding: 12px 15px;
+  margin-bottom: 13px;
+  border: 1px solid #773037;
+  border-radius: 12px;
+  background: rgba(15,5,5,.8);
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+input:focus {
+  border-color: #ff3030;
+}
+button {
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+.loginButton {
+  width: 100%;
+  height: 51px;
+  border-radius: 13px;
+  background: linear-gradient(100deg,#c90000,#ff202b);
+  border: 1px solid #ff3333;
+  color: white;
+  font-size: 16px;
+}
+.message {
+  text-align: center;
+  color: #ff5555;
+  font-size: 11px;
+  margin-top: 10px;
+}
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 11px;
+}
+.tab {
+  flex: 1;
+  padding: 11px 3px;
+  border-radius: 9px;
+  background: #222;
+  color: white;
+  font-size: 11px;
+}
+.tab.active {
+  background: #d00000;
+  box-shadow: 0 0 10px red;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 0;
+  border-bottom: 1px solid #333;
+  font-size: 13px;
+}
+.toggle {
+  padding: 7px 15px;
+  border-radius: 7px;
+  background: #c90000;
+  color: white;
+  min-width: 58px;
+  font-size: 11px;
+}
+.toggle.on {
+  background: #00a83b;
+  box-shadow: 0 0 8px #00a83b;
+}
+h3 {
+  color: #ff3333;
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+select {
+  width: 100%;
+  padding: 11px;
+  border-radius: 9px;
+  background: #111;
+  color: white;
+  border: 1px solid #a00000;
+  margin-top: 10px;
+  font-size: 13px;
+}
+.range {
+  width: 100%;
+  accent-color: red;
+  margin-top: 10px;
+}
+.powerText {
+  color: #ff4444;
+  font-weight: bold;
+}
+.hidden {
+  display: none;
+}
+.done {
+  width: 100%;
+  background: #c90000;
+  color: white;
+  padding: 12px;
+  border-radius: 9px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+.done.success {
+  background: #00a83b;
+}
+.telegram {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  background: #168bd1;
+  color: white;
+  padding: 12px;
+  border-radius: 9px;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: bold;
+}
+.statusMessage {
+  text-align: center;
+  color: #00ff77;
+  font-size: 11px;
+  margin-top: 10px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="logo">YOMA MENU</div>
+<div class="subtitle">IOS PREMIUM VERSION 5</div>
+<!-- LOGIN -->
+<div id="login" class="card">
+  <div class="loginBadge">SECURE LOGIN</div>
+  <div class="welcome">WELCOME BACK</div>
+  <input id="username" placeholder="Username">
+  <input id="password"
+  type="password"
+  placeholder="Password">
+  <button class="loginButton" onclick="login()">
+    LOGIN NOW
+  </button>
+  <div id="loginMessage" class="message"></div>
+</div>
+<!-- DASHBOARD -->
+<div id="dashboard" class="hidden">
+<div class="tabs">
+  <button class="tab active" onclick="showTab('aim',this)">🎯 AIM</button>
+  <button class="tab" onclick="showTab('phone',this)">📱 PHONE</button>
+  <button class="tab" onclick="showTab('speed',this)">⚡ SPEED</button>
+</div>
+<!-- AIM -->
+<div id="aim" class="card">
+<h3>🎯 AIM SETTINGS</h3>
+<div class="row">
+  <span>🤖 AIM BOT</span>
+  <button class="toggle" onclick="toggle(this)">OFF</button>
+</div>
+<div class="row">
+  <span>🎯 AIM LOCK</span>
+  <button class="toggle" onclick="toggle(this)">OFF</button>
+</div>
+<div class="row">
+  <span>🔥 AIM HEAD</span>
+  <button id="headToggle" class="toggle" onclick="headSwitch()">OFF</button>
+</div>
+<div id="powerBox" style="opacity:.4">
+  <div class="row">
+    <span>AIM HEAD POWER</span>
+    <span id="powerValue" class="powerText">30%</span>
+  </div>
+  <input id="powerRange"
+  class="range"
+  type="range"
+  min="30"
+  max="100"
+  value="30"
+  disabled
+  oninput="updatePower(this.value)">
+</div>
+</div>
+<!-- PHONE -->
+<div id="phone" class="card hidden">
+<h3>📱 IPHONE SELECTOR</h3>
+<div class="row">
+  <span>SELECT YOUR IPHONE</span>
+  <span>🍎</span>
+</div>
+<select id="iphone">
+  <option>iPhone 11</option>
+  <option>iPhone 11 Pro</option>
+  <option>iPhone 11 Pro Max</option>
+  <option>iPhone 12</option>
+  <option>iPhone 12 Pro</option>
+  <option>iPhone 12 Pro Max</option>
+  <option>iPhone 13</option>
+  <option>iPhone 13 Pro</option>
+  <option>iPhone 13 Pro Max</option>
+  <option>iPhone 14</option>
+  <option>iPhone 14 Pro</option>
+  <option>iPhone 14 Pro Max</option>
+  <option>iPhone 15</option>
+  <option>iPhone 15 Pro</option>
+  <option>iPhone 15 Pro Max</option>
+  <option>iPhone 16</option>
+  <option>iPhone 16 Pro</option>
+  <option>iPhone 16 Pro Max</option>
+  <option>iPhone 17</option>
+  <option>iPhone 17 Pro</option>
+  <option>iPhone 17 Pro Max</option>
+</select>
+<div class="statusMessage">Select your iPhone model.</div>
+</div>
+<!-- SPEED -->
+<div id="speed" class="card hidden">
+<h3>⚡ SPEED SETTINGS</h3>
+<div class="row">
+  <span>SPEED MODE</span>
+  <button class="toggle" onclick="toggle(this)">OFF</button>
+</div>
+<div class="row">
+  <span>SPEED FPS 120</span>
+  <button class="toggle" onclick="toggle(this)">OFF</button>
+</div>
+<button id="doneBtn" class="done" onclick="done()">
+DONE ✅
+</button>
+<a class="telegram" href="https://t.me/YOMAXIOSFF">
+✈️ JOIN CHANNEL
+</a>
+<div id="doneMessage" class="statusMessage"></div>
+</div>
+</div>
+</div>
+<script>
+function login() {
+  let u = document.getElementById("username").value;
+  let p = document.getElementById("password").value;
+  if (u === "yomaxios" && p === "ym8k") {
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+  } else {
+    document.getElementById("loginMessage").innerText =
+    "❌ WRONG USERNAME OR PASSWORD";
+  }
+}
+function toggle(btn) {
+  if (btn.innerText === "OFF") {
+    btn.innerText = "ON";
+    btn.classList.add("on");
+  } else {
+    btn.innerText = "OFF";
+    btn.classList.remove("on");
+  }
+}
+function headSwitch() {
+  let btn = document.getElementById("headToggle");
+  let range = document.getElementById("powerRange");
+  let box = document.getElementById("powerBox");
+  if (btn.innerText === "OFF") {
+    btn.innerText = "ON";
+    btn.classList.add("on");
+    range.disabled = false;
+    box.style.opacity = "1";
+  } else {
+    btn.innerText = "OFF";
+    btn.classList.remove("on");
+    range.disabled = true;
+    range.value = 30;
+    document.getElementById("powerValue").innerText = "30%";
+    box.style.opacity = ".4";
+  }
+}
+function updatePower(value) {
+  document.getElementById("powerValue").innerText = value + "%";
+}
+function showTab(id,btn) {
+  document.getElementById("aim").classList.add("hidden");
+  document.getElementById("phone").classList.add("hidden");
+  document.getElementById("speed").classList.add("hidden");
+  document.getElementById(id).classList.remove("hidden");
+  document.querySelectorAll(".tab").forEach(t => {
+    t.classList.remove("active");
+  });
+  btn.classList.add("active");
+}
+function done() {
+  document.getElementById("doneBtn").classList.add("success");
+  document.getElementById("doneMessage").innerText =
+  "YOMA MENU ACTIVATED SUCCESSFULLY ✅";
+}
+</script>
+</body>
+</html>
+`;
+let web = new WebView();
+await web.loadHTML(html);
+await web.present(true);
